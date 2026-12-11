@@ -21,7 +21,7 @@ jobs:
       - name: Deploy public files to /var/www/student_user_11
         run: |
           mkdir -p /var/www/student_user_11
-          rsync -rlt --delete public/ /var/www/student_user_11/
+          rsync -rl --no-times --delete public/ /var/www/student_user_11/
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
