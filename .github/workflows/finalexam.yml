@@ -1,0 +1,27 @@
+name: Run on finalexam
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  run-job:
+    # Matches an online self-hosted runner that has the `finalexam` label
+    runs-on: [self-hosted, finalexam]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check runner details
+        run: |
+          echo "Runner Name: $RUNNER_NAME"
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner Arch: $RUNNER_ARCH"
+
+      - name: Execute task
+        run: |
+          echo "Running job for finalexam..."
